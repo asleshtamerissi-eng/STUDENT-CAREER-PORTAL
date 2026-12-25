@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "dist",
+  "crons": [{ "path": "/api/reminders", "schedule": "30 3 * * *" }]
+}
