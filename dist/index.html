@@ -4,35 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Student Career Portal</title>
-<meta name="claude:search" content="A career portal website for students with student login, admin login and new student registration. It has a flashing news ticker for internships, jobs and exams, a five-slide carousel of scholarship, course, aptitude, government job and internship links with a dropdown on every slide, and deadline notifications. Colourful blue and orange design, similar to a college placement or career guidance site.">
+<meta name="claude:search" content="A career portal website for students with student login, admin login and new student registration. It has a flashing news ticker for internships, jobs and exams, a five-slide carousel of scholarship, course, aptitude, government job and internship links with a dropdown on every slide, and deadline notifications. Clean light theme with teal and navy accents.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:linear-gradient(180deg,#E3EDFF 0,#FFF1E4 55%,#F1E6FF 100%);--cd:#fff;--tx:#0F172A;--mu:#475569;--bd:#D5DCE8;--ib:#7C8AA5;--hd:#0F2A6B;--lk:#1D4ED8;--er:#B91C1C;--ok:#047857;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--cd:#141C2F;--tx:#E6EBF5;--mu:#A9B4C9;--bd:#2A3552;--ib:#6B7BA0;--hd:#E6EBF5;--lk:#8DB0FF;--er:#FCA5A5;--ok:#6EE7B7;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1220;--cd:#141C2F;--tx:#E6EBF5;--mu:#A9B4C9;--bd:#2A3552;--ib:#6B7BA0;--hd:#E6EBF5;--lk:#8DB0FF;--er:#FCA5A5;--ok:#6EE7B7;color-scheme:dark}
+:root{--bg:linear-gradient(180deg,#F5F9FC 0,#EDF6F5 100%);--cd:#fff;--tx:#173042;--mu:#526B79;--bd:#D6E4E8;--ib:#8299A5;--hd:#173B4F;--lk:#0F766E;--er:#B42318;--ok:#16705A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,::before,::after{box-sizing:inherit}
 body{margin:0;background:var(--bg) fixed;color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif}
 h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:var(--hd)}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
 .w{max-width:1200px;margin:0 auto;padding:0 40px}
 .tb{background:var(--cd);border-bottom:1px solid var(--bd)}
-.tb::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#2563EB,#0D9488,#7C3AED,#EA580C,#DB2777)}
+.tb::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#0F766E,#14B8A6,#60A5FA)}
 .tb .w{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
 .br{display:flex;align-items:center;gap:12px;font:700 20px 'Space Grotesk',sans-serif;color:var(--hd)}
-.lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1D4ED8,#EA580C);display:grid;place-items:center;flex-shrink:0}
+.lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0F766E,#2563EB);display:grid;place-items:center;flex-shrink:0}
 .rt{display:flex;align-items:center;gap:12px;position:relative}
 .ib{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--ib);background:var(--cd);color:var(--hd);display:grid;place-items:center}
 .bg{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#C2410C;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
-.av{width:44px;height:44px;border-radius:50%;background:#0F2A6B;color:#fff;font-weight:600;display:grid;place-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:#0F766E;color:#fff;font-weight:600;display:grid;place-items:center}
 .ob{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ib);background:var(--cd);color:var(--tx)}
 .bp{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,90vw);background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(15,23,42,.25);z-index:5;display:flex;flex-direction:column;gap:4px}
 .bp a{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid var(--bd);font-size:14px}
 .bp a span,.rw small{color:var(--mu)}
 .ln{min-height:44px;border:0;background:none;color:var(--lk);font-weight:600;text-align:left;padding:0}
-.tk{background:linear-gradient(90deg,#0F2A6B,#5B21B6 55%,#9D174D);color:#fff;font-size:14px}
+.tk{background:#E4F2F1;color:#173B4F;font-size:14px;border-block:1px solid #D0E6E3}
 .tk .w{display:flex;align-items:center;gap:20px;min-height:48px}
 .lv{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:#B91C1C;padding:4px 12px;border-radius:6px;font-weight:700;font-size:12px;letter-spacing:.08em}
 .lv i{width:8px;height:8px;border-radius:50%;background:#fff}
@@ -42,7 +40,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cur
 .tt{display:inline-flex;white-space:nowrap;animation:mq linear infinite}
 .tt:hover{animation-play-state:paused}
 .g{display:inline-flex;gap:48px;padding-right:48px}
-.g b{color:#FDE68A}.g em{font-style:normal;opacity:.85}
+.g b{color:#0F766E}.g em{font-style:normal;opacity:.85}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tt,.bl{animation:none}.tw{overflow-x:auto}}
 .pd{padding-top:32px;padding-bottom:32px}
@@ -74,19 +72,19 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cur
 .dt::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--mu);opacity:.5;transition:.2s}
 .dt.on::before{width:28px;background:var(--lk);opacity:1}
 .pn,.dl{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:24px}
-.dl{display:flex;flex-direction:column;border-top:5px solid #F97316}
+.dl{display:flex;flex-direction:column;border-top:5px solid #0F766E}
 .dl h2,.pn h2{font-size:20px;margin-bottom:8px}
 .rw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
 .rw small{display:block}
 .pl2{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap;background:#DBEAFE;color:#1E3A8A}
 .pl2.ur{background:#FFEDD5;color:#9A3412}
 .dl .ln{margin-top:auto;padding-top:12px}
-.au{display:grid;grid-template-columns:1fr 1fr}
-.hb{position:relative;overflow:hidden;padding:64px 48px;background:linear-gradient(135deg,#1D4ED8,#7C3AED 58%,#BE185D);color:#fff;display:flex;flex-direction:column;gap:20px;justify-content:center}
-.hb::after{content:"";position:absolute;right:-80px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:#F97316;opacity:.85}
+.au{min-height:100vh;max-width:1200px;margin:0 auto;padding:32px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:clamp(24px,6vw,80px);align-items:center}
+.hb{position:relative;overflow:hidden;padding:40px 32px;background:linear-gradient(135deg,#E5F3F1,#EAF2FA);border:1px solid #D6E8E5;border-radius:28px;color:var(--tx);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hb::after{content:"";position:absolute;right:-80px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:#99D8CE;opacity:.45}
 .hb>*{position:relative;z-index:1}
-.hb h1{color:#fff;font-size:40px}.hb p,.hb li{font-size:17px;margin:0}.hb ul{margin:0;padding-left:20px}
-.cd{align-self:center;margin:32px auto;width:min(480px,calc(100% - 32px));background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:28px}
+.hb h1{color:var(--hd);font-size:40px}.hb p,.hb li{font-size:17px;margin:0;color:var(--mu)}.hb ul{margin:0;padding-left:20px}
+.cd{align-self:center;margin:0;width:100%;background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:24px;box-shadow:0 16px 40px rgba(23,59,79,.08)}
 .tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--bd)}
 .tabs button{flex:1;min-height:44px;border:0;background:none;color:var(--mu);font-weight:500;border-bottom:3px solid transparent}
 .tabs [aria-selected=true]{color:var(--lk);font-weight:600;border-color:var(--lk)}
@@ -97,8 +95,9 @@ fieldset{border:1px solid var(--bd);border-radius:10px;display:flex;flex-wrap:wr
 legend{font-size:14px;color:var(--mu);padding:0 4px}
 .ck{flex-direction:row;align-items:center;gap:8px;min-height:32px}
 .ck input{width:20px;height:20px}
-.bt{height:48px;border:0;border-radius:10px;background:#1D4ED8;color:#fff;font-weight:600}
+.bt{height:48px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:600}
 .er,.ms{margin:12px 0 0;min-height:1.5em;font-size:14px;color:var(--er);font-weight:500}
+.field-error{font-size:13px;color:var(--er);font-weight:600}
 .ms{color:var(--ok);margin:0 0 12px}
 .hn{margin:0;font-size:14px;color:var(--mu)}
 .pw-w{position:relative;display:flex;align-items:center}
@@ -110,32 +109,32 @@ legend{font-size:14px;color:var(--mu);padding:0 4px}
 .pws-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;list-style:none;margin:0;padding:0;color:var(--mu)}
 .pws-list li.met{color:var(--ok);font-weight:600}
 .pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:50}
-.pop{width:min(420px,100%);background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-top:6px solid #EA580C;border-radius:20px;padding:24px;box-shadow:0 20px 48px rgba(15,23,42,.35);display:flex;flex-direction:column;gap:12px}
+.pop{width:min(420px,100%);background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-top:6px solid #0F766E;border-radius:20px;padding:24px;box-shadow:0 20px 48px rgba(15,23,42,.2);display:flex;flex-direction:column;gap:12px}
 .pop h3{font-size:20px;color:var(--er)}
 .pop p{margin:0;font-size:15px;color:var(--tx)}
 .pop .bt{margin-top:6px}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:20px 0}
 .st div{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;color:var(--mu)}
 .st b{display:block;font:700 32px 'Space Grotesk',sans-serif;color:var(--hd)}
-.st div:nth-child(1){border-top:5px solid #2563EB}.st div:nth-child(2){border-top:5px solid #EA580C}.st div:nth-child(3){border-top:5px solid #DB2777}
+.st div:nth-child(1){border-top:5px solid #0F766E}.st div:nth-child(2){border-top:5px solid #2563EB}.st div:nth-child(3){border-top:5px solid #14B8A6}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
 .g2 .pn{margin:0}.pn{margin-bottom:24px}
 .t2{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--bd);vertical-align:top}
 .ft{padding-bottom:32px;font-size:14px;color:var(--mu)}
-.cd{border-top:6px solid #F97316}
+.cd{border-top:5px solid #0F766E}
 .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:8px}
 .tl2{border-radius:20px;padding:10px 12px 14px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .tl2 svg{width:100%;height:auto}.tl2 b{font-size:15px}
-.wc{border-radius:24px;padding:20px 28px;background:linear-gradient(90deg,#DBEAFE,#EDE9FE,#FCE7F3,#FFEDD5);color:#0F172A}
-.wc h1{color:#0F2A6B}.wc .mu{color:#334155}
+.wc{border-radius:24px;padding:20px 28px;background:linear-gradient(90deg,#E4F2F1,#EAF2FA);color:#173042}
+.wc h1{color:#173B4F}.wc .mu{color:#526B79}
 .sh{font-size:24px;margin:32px 0 14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .tl{border:0;border-radius:22px;padding:14px 14px 16px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:0 10px 24px rgba(15,23,42,.2);transition:transform .2s}
 .tl:hover{transform:translateY(-4px)}.tl svg{width:78%;height:auto}.tl b{font:700 17px 'Space Grotesk',sans-serif}
 .rl{display:flex;align-items:center;gap:12px;min-width:0}.ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-@media(max-width:820px){.au,.hero,.g2{grid-template-columns:1fr}.w{padding:0 20px}.sl{padding:28px 24px}.hb{padding:40px 24px}.sl>.art{position:static;transform:none;width:68%;margin:0 auto}.sl>:not(.o1):not(.o2):not(.art){max-width:none}}
+@media(max-width:820px){.au{grid-template-columns:1fr;gap:20px;padding:20px}.hero,.g2{grid-template-columns:1fr}.w{padding:0 20px}.sl{padding:28px 24px}.hb{padding:28px 24px}.hb .col{display:none}.cd{max-width:460px;margin:0 auto}.sl>.art{position:static;transform:none;width:68%;margin:0 auto}.sl>:not(.o1):not(.o2):not(.art){max-width:none}}
 </style>
 </head>
 <body>
@@ -262,7 +261,7 @@ const bn=()=>!('Notification' in window)?'Browser alerts are not supported here'
 const pwField=(id,ac)=>`<div class="pw-w"><input name="pw" ${id?`id="${id}"`:''} type="password" required autocomplete="${ac}"><button type="button" class="pw-t" data-a="tpw" aria-label="Show password">Show</button></div>`;
 const auth=()=>{const f={in:`<form id="f-in"><label>Email<input name="id" required autocomplete="username" placeholder="student@example.com"></label><label>Password${pwField('','current-password')}</label><button class="bt">Log in</button><p class="hn">New here? Open the Register tab.</p></form>`,
 ad:`<form id="f-ad"><label>Admin Email<input name="id" type="email" required autocomplete="username" placeholder="Enter admin email"></label><label>Password${pwField('','current-password')}</label><button class="bt">Log in as admin</button><p class="hn">Authorized administrator access only.</p></form>`,
-rg:`<form id="f-rg"><label>Full name<input name="n" required></label><label>Email<input name="e" type="email" required autocomplete="email"></label><label>Phone<input name="p" inputmode="tel" required></label><label>College<input name="c" required></label><label>Course and year<input name="y" required></label><label>State<input name="s"></label><label>Password (8+ characters, strong)${pwField('rg-pw','new-password')}</label><div class="pws" id="pws" aria-live="polite">${pwHtml('')}</div><fieldset><legend>Alerts I want</legend>${C.map(c=>`<label class="ck"><input type="checkbox" name="i" value="${c[0]}" checked>${c[1]}</label>`).join('')}</fieldset><button class="bt">Create account</button></form>`}[st.a];
+rg:`<form id="f-rg"><label>Full name<input name="n" required></label><label>Email<input name="e" type="email" required autocomplete="email"></label><label>Phone<input name="p" type="tel" inputmode="numeric" autocomplete="tel" aria-describedby="phone-error" required><span class="field-error" id="phone-error" role="alert" hidden>Invalid phone number. Enter a valid 10-digit number.</span></label><label>College<input name="c" required></label><label>Course and year<input name="y" required></label><label>State<input name="s"></label><label>Password (8+ characters, strong)${pwField('rg-pw','new-password')}</label><div class="pws" id="pws" aria-live="polite">${pwHtml('')}</div><fieldset><legend>Alerts I want</legend>${C.map(c=>`<label class="ck"><input type="checkbox" name="i" value="${c[0]}" checked>${c[1]}</label>`).join('')}</fieldset><button class="bt">Create account</button></form>`}[st.a];
 return `<main class="au"><section class="hb"><span class="lg">${sv(P.sch)}</span><h1>Student Career Portal</h1><p>${T}+ official links for scholarships, courses, aptitude practice, government jobs and internships, with a live news ticker and deadline alerts.</p><div class="col">${C.map(c=>`<div class="tl2" style="background:linear-gradient(135deg,${c[3]})">${art(c[0])}<b>${c[1]}</b></div>`).join('')}</div></section><section class="cd"><div class="tabs" role="tablist">${[['in','Student login'],['ad','Admin login'],['rg','Register']].map(t=>`<button role="tab" aria-selected="${st.a==t[0]}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${f}<p class="er" role="alert">${E(st.e)}</p></section></main><div class="pop-bg" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-t" aria-describedby="pop-b"><div class="pop"><h3 id="pop-t"></h3><p id="pop-b"></p><button type="button" class="bt" data-a="cpop">OK, got it</button></div></div>`};
 const slide=(c,i)=>{const s=srcs(c[0]),g={};s.forEach(x=>(g[x.g]=g[x.g]||[]).push(x));
 return `<article class="sl" style="background:linear-gradient(135deg,${c[3]})"><i class="o1"></i><i class="o2"></i><div class="art" aria-hidden="true">${art(c[0])}</div><span class="pl">Slide ${i+1} of 5</span><h2>${c[1]}</h2><p>${c[2]}</p><div class="ch">${s.slice(0,4).map(x=>`<a class="chip" href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}${EX}</a>`).join('')}</div><div class="dd"><label>All ${s.length} sources<select class="sel" aria-label="Choose a source in ${c[1]}"><option value="">Choose a source…</option>${Object.keys(g).map(k=>`<optgroup label="${E(k)}">${g[k].map(x=>`<option value="${E(x.u)}">${E(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><a class="go off" aria-disabled="true" target="_blank" rel="noopener">Open site</a></div></article>`};
@@ -302,7 +301,7 @@ fa.onAuthStateChanged(user=>{
   if(user&&user.emailVerified)enter(user).catch(x=>setErr(x.message));
   else if(!user){const c=L('scp_s',null);if(c&&c.r=='s'){W('scp_s',null);render()}}
 });
-document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fid=f.getAttribute('id'),d=new FormData(f),g=k=>String(d.get(k)||'').trim();st.e='';st.m='';
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fid=f.getAttribute('id'),d=new FormData(f),g=k=>String(d.get(k)||'').trim();st.e='';st.m='';const er=$('.er');if(er)er.textContent='';
 if(fid=='f-in'){
   const k=g('id').toLowerCase(),pw=String(d.get('pw')||'');
   if(!k||!pw)return setErr('Please enter your email and password.');
@@ -320,6 +319,9 @@ if(fid=='f-in'){
 }else if(fid=='f-rg'){
   const nm=g('n'),em=g('e').toLowerCase(),pw=String(d.get('pw')||''),us=users();
   if(!nm||!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return setErr('Please enter a valid full name and email address.');
+  const phoneRaw=g('p'),phone=phoneRaw.replace(/\D/g,'');
+  if(!/^[\d\s()+-]+$/.test(phoneRaw)||phone.length!==10){const phoneInput=f.elements.p,phoneError=$('#phone-error');phoneInput.setAttribute('aria-invalid','true');phoneError.hidden=false;phoneInput.focus();return}
+  const phoneInput=$('#f-rg [name="p"]'),phoneError=$('#phone-error');phoneInput.removeAttribute('aria-invalid');phoneError.hidden=true;
   if(pw.length<8){setErr('Password must be at least 8 characters.');showPop('Password Must Be 8 Characters','Your password is too short ('+pw.length+' character'+(pw.length===1?'':'s')+'). Password must be at least 8 characters long and include uppercase, lowercase, a number, and a special character.');return}
   if(!pwStrong(pw)){setErr('Password needs to be strong. Include uppercase, lowercase, a number, and a special character.');const p=$('#rg-pw');if(p)p.focus();return}
   if(await H(em)===AEH)return setErr('This email is reserved for the portal administrator.');
@@ -327,7 +329,7 @@ if(fid=='f-in'){
     const r=await fetch('/api/check-email?email='+encodeURIComponent(em));
     if(!(await r.json()).valid)return setErr('Invalid mail');
     const {user}=await fa.createUserWithEmailAndPassword(em,pw);
-    await db.collection('students').doc(user.uid).set({id:'SCP'+(1000+Math.floor(Math.random()*9000)),n:nm,e:em,p:g('p'),c:g('c'),y:g('y'),s:g('s'),i:d.getAll('i')});
+    await db.collection('students').doc(user.uid).set({id:'SCP'+(1000+Math.floor(Math.random()*9000)),n:nm,e:em,p:phone,c:g('c'),y:g('y'),s:g('s'),i:d.getAll('i')});
     await user.sendEmailVerification();
     await fa.signOut();
     alert('Verification link sent to '+em+'. Open it, then log in. Check spam too.');
@@ -339,7 +341,7 @@ if(fid=='f-in'){
   const u=fx(g('u'));if(!u)st.m='Enter a valid link, such as example.com.';else{W('scp_x',[...L('scp_x',[]),{c:g('c'),n:g('n'),u}]);st.m='Added. It now appears in that slide’s dropdown.'}
 }
 render()});
-document.addEventListener('input',e=>{if(e.target.id=='rg-pw'){const box=$('#pws');if(box)box.innerHTML=pwHtml(e.target.value);const er=$('.er');if(er&&er.textContent)er.textContent=''}});
+document.addEventListener('input',e=>{if(e.target.id=='rg-pw'){const box=$('#pws');if(box)box.innerHTML=pwHtml(e.target.value);const er=$('.er');if(er&&er.textContent)er.textContent=''}if(e.target.name=='p'&&$('#phone-error')&&!$('#phone-error').hidden){const phone=e.target.value.replace(/\D/g,'');if(phone.length==10){$('#phone-error').hidden=true;e.target.removeAttribute('aria-invalid')}}});
 document.addEventListener('click',e=>{if(e.target.id=='pop'){closePop();return}
 const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
 if(a=='tab'){st.a=v;st.e='';render()}
