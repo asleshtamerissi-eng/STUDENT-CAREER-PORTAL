@@ -28,5 +28,13 @@ const remind = (all, me) => {
   document.body.append(box); box.querySelector('button').focus({ preventScroll: true });
   write(localStorage, 'scp_known', [...new Set([...known, ...mine.map(d => d.id)])].slice(-300)); write(sessionStorage, 'scp_pop', mine.map(d => d.id));
 };
-return { remind, E, ico, CAP, ARR, OUT, nav, foot };
+
+// A login lasts until the browser is closed, or 1 hour without use
+const HOUR = 36e5, touch = () => { document.cookie = 'scp_on=' + Date.now() + ';path=/;SameSite=Lax' + (location.protocol == 'https:' ? ';Secure' : ''); };
+const live = () => { const m = document.cookie.match(/(?:^|; )scp_on=(\d+)/); return !!m && Date.now() - m[1] < HOUR; };
+const end = () => { document.cookie = 'scp_on=;path=/;max-age=0'; };
+document.addEventListener('click', () => { if (live()) touch(); });
+// The Back button must not bring back a page from before logging out
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+return { touch, live, end, remind, E, ico, CAP, ARR, OUT, nav, foot };
 })();

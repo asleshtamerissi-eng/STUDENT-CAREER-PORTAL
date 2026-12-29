@@ -19,7 +19,8 @@ let inn = false, ready = false, deadlines = null, blocked = false, extra = [], t
 const stream = () => S.streamOf(course);
 const all = c => [...S.src[c], ...extra.filter(x => x.c == c)];
 const mine = c => all(c).filter(s => s.b && s.b.includes(stream())), common = c => all(c).filter(s => !s.b);
-const page = (t) => t[2] + (course ? '?course=' + encodeURIComponent(course) : '');
+const page = (t) => { const p = t[2] + (course ? '?course=' + encodeURIComponent(course) : ''); return open() ? p : 'login.html?next=' + encodeURIComponent(p); };
+const open = () => inn || (!ready && !!session);
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const total = new Set(Object.values(S.src).flat().map(s => s.u)).size;
 
@@ -34,13 +35,14 @@ const result = () => course ? `<div class="res"><h2>For ${E(course)}</h2><p>${T.
 const GROUPS = [['Engineering and technology', 'cse ece eee mech civil chem bio aero agri eng dip'], ['Science, commerce, arts and management', 'sci com arts mgmt hotel phd'], ['Health sciences', 'med nur pharm vet'], ['Law, teaching and design', 'law edu arch']];
 const firstCourse = b => { for (const g of SCP_BRANCHES.courses) for (const c in g[2]) if (g[2][c] == b) return c; return ''; };
 
+const topics = () => T.map(t => `<a href="${page(t)}" style="--c:${t[4].split(',')[0]}"><img src="${img(t[5], 700)}" alt="" loading="lazy"><span><b>${E(t[1])}</b><small>${E(t[3])}</small><em>${open() ? S.src[t[0]].length + ' sources' : 'Log in to open'} ${ico(ARR, 16)}</em></span></a>`).join('');
 const home = () => `${nav()}<main>
 <section class="hero" style="--p:url('${img('7972647', 1800)}')"><div class="wrap"><h1>Find scholarships, exams and jobs for your branch</h1><p>${total} hand-picked sources for ${Object.keys(S.streams).length} branches, from Mechanical to Nursing to Law, with deadlines sent to your email.</p>
 <form id="find"><label for="pick">What are you studying?</label><div>${picker('pick', 'Choose your course')}<button class="btn">Show my sources</button></div></form></div></section>
 <div id="tick">${ticker()}</div>
 <div class="wrap" id="res" aria-live="polite">${result()}</div>
 <section class="wrap sec"><h2>Closing soon</h2><p class="sub">Each topic has its own colour. Click a deadline to open its page.</p><div class="board" id="board">${board()}</div></section>
-<section class="wrap sec"><h2>Explore by topic</h2><div class="topics">${T.map(t => `<a href="${page(t)}" style="--c:${t[4].split(',')[0]}"><img src="${img(t[5], 700)}" alt="" loading="lazy"><span><b>${E(t[1])}</b><small>${E(t[3])}</small><em>${S.src[t[0]].length} sources ${ico(ARR, 16)}</em></span></a>`).join('')}</div></section>
+<section class="wrap sec"><h2>Explore by topic</h2><div class="topics" id="topics">${topics()}</div></section>
 <section class="band"><div class="wrap"><h2>Every branch is covered</h2><p class="sub">Pick yours to see what is useful to you.</p>${GROUPS.map(g => `<h3>${g[0]}</h3><div class="chips">${g[1].split(' ').map(b => `<button data-b="${E(firstCourse(b))}" aria-pressed="${stream() == b}">${E(S.streams[b])}</button>`).join('')}</div>`).join('')}</div></section>
 <section class="join" style="--p:url('${img('7973203', 1600)}')"><div class="wrap"><h2>Never miss a last date</h2><p>Register with your course and interests. When a matching deadline is posted, it comes to your email.</p><a class="btn" href="${me ? 'dashboard.html' : 'login.html?tab=rg'}">${me ? 'Open my profile' : 'Create a free account'}</a></div></section>
 </main>${foot()}`;
@@ -57,7 +59,7 @@ const topicPage = () => { const t = topic(PG); return `${nav()}<main><section cl
 <div class="bar"><label>Your course${picker('pick', 'All branches')}</label><label>Type<select id="type">${types()}</select></label><label>Search<input id="q" type="search" placeholder="Name or website" autocomplete="off"></label></div>
 <div id="list" aria-live="polite">${list()}</div></div></main>${foot()}`; };
 
-const setCourse = c => { course = c; put('scp_course', c); if (PG == 'home') { $('#res').innerHTML = result(); $('#board').innerHTML = board(); $('#tick').innerHTML = ticker(); document.querySelectorAll('.topics a').forEach((a, i) => a.href = page(T[i])); document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', S.streamOf(b.dataset.b) == stream() && !!stream())); } else { $('#type').innerHTML = types(); $('#list').innerHTML = list(); $('#dlist').innerHTML = dlist(); } };
+const setCourse = c => { course = c; put('scp_course', c); if (PG == 'home') { $('#res').innerHTML = result(); $('#board').innerHTML = board(); $('#tick').innerHTML = ticker(); $('#topics').innerHTML = topics(); document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', S.streamOf(b.dataset.b) == stream() && !!stream())); } else { $('#type').innerHTML = types(); $('#list').innerHTML = list(); $('#dlist').innerHTML = dlist(); } };
 const start = () => {
 app.innerHTML = PG == 'home' ? home() : topicPage();
 $('#pick').onchange = e => setCourse(e.target.value);
@@ -70,7 +72,7 @@ if (PG == 'home') {
 };
 
 // Live data: deadlines and links the admin has added
-const redraw = () => { if (PG == 'home') { $('#board').innerHTML = board(); $('#tick').innerHTML = ticker(); $('#res').innerHTML = result(); } else { $('#dlist').innerHTML = dlist(); $('#list').innerHTML = list(); } };
+const redraw = () => { if (PG == 'home') { $('#board').innerHTML = board(); $('#tick').innerHTML = ticker(); $('#res').innerHTML = result(); $('#topics').innerHTML = topics(); } else { $('#dlist').innerHTML = dlist(); $('#list').innerHTML = list(); } };
 const load = async () => {
   try {
     const db = firebase.firestore();
@@ -87,6 +89,8 @@ firebase.initializeApp(firebaseConfig);
 if (PG == 'home') start(); else app.innerHTML = nav() + '<p class="wrap none big">Checking your login…</p>';
 let started = PG == 'home';
 firebase.auth().onAuthStateChanged(async u => {
+  if (u && !UI.live()) { UI.end(); return firebase.auth().signOut(); }
+  if (u) UI.touch();
   let ok = !!u && u.emailVerified;
   if (u && !ok) ok = await firebase.firestore().collection('admins').doc(u.uid).get().then(d => d.exists, () => false);
   inn = ok; ready = true;

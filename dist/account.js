@@ -94,7 +94,7 @@ let busy=false;
 const isAdmin=async u=>{try{return(await db.collection('admins').doc(u.uid).get()).exists}catch(x){if(x.code=='permission-denied')return false;throw x}};
 const remember=(u,p)=>{save('scp_u',[p]);save('scp_s',{r:'s',id:p.id})};
 const student=async u=>(await db.collection('students').doc(u.uid).get()).data()||{id:'SCP-'+u.uid.slice(0,6).toUpperCase(),n:u.displayName||u.email.split('@')[0],e:u.email};
-const forget=()=>{save('scp_s',null);save('scp_u',null)};
+const forget=()=>{UI.end();save('scp_s',null);save('scp_u',null)};
 const want=new URLSearchParams(location.search).get('next')||'',next=/^(scholarships|courses|aptitude|govt-jobs|internships|index)\.html(\?course=[^&#]*)?$/.test(want)?want:'';
 const enterStudent=async u=>{try{sessionStorage.removeItem('scp_pop')}catch(e){}remember(u,await student(u));location.href=next||'dashboard.html'};
 const enterAdmin=()=>{save('scp_u',null);save('scp_s',{r:'a'});location.href=next||'admin.html'};
@@ -102,6 +102,8 @@ const draw=()=>{App.innerHTML=loginPage()};
 if(PG=='login')draw();else App.innerHTML=note('Loading…','');
 fa.onAuthStateChanged(async u=>{
   if(busy)return;
+  if(u&&!UI.live()){UI.end();return fa.signOut()}
+  if(u)UI.touch();
   try{
     if(!u){forget();if(PG!='login')location.replace('login.html'+(PG=='admin'?'?tab=ad':''));return}
     const ad=await isAdmin(u);if(busy)return;
@@ -134,7 +136,7 @@ const onSubmit=async e=>{const f=e.target,fid=f.getAttribute('id'),d=new FormDat
 if(fid=='f-in'||fid=='f-ad'){
   const em=g('id').toLowerCase(),pw=String(d.get('pw')||''),m=RV.e(em),w=pw?'':'Enter your password.';
   fieldErr(f,'id',m);fieldErr(f,'pw',w);if(m||w){f.elements[m?'id':'pw'].focus();return}
-  busy=true;
+  busy=true;UI.touch();
   try{
     const {user}=await fa.signInWithEmailAndPassword(em,pw),ad=await isAdmin(user);
     if(fid=='f-ad'){if(!ad){await fa.signOut();return setErr('This account is not an administrator.')}return enterAdmin()}
@@ -148,7 +150,7 @@ if(fid=='f-in'||fid=='f-ad'){
   try{const r=await api('verify-code',{code});if(!r.ok||!r.verified){fieldErr(f,'code',r.error||'Could not check the code. Please try again.');f.elements.code.select();return}if(!await verified())setErr('Please try again in a few seconds.')}
   catch(x){setErr(x.code?authMsg(x):'No internet connection. Check your network and try again.')}finally{busy=false}
 }else if(fid=='f-rg'){
-  busy=true;try{await register(f,d,g)}finally{busy=false}
+  busy=true;UI.touch();try{await register(f,d,g)}finally{busy=false}
 }else{
   const nw=fid=='f-nw',u=fx(g('u')),t=g(nw?'t':'n').replace(/\s+/g,' ');let bad=null;
   const mark=(name,id,m)=>{const b=$('#er-'+id);b.textContent=m;b.hidden=!m;const i=f.elements[name];m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');if(m&&!bad)bad=i};
