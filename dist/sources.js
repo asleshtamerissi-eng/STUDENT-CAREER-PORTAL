@@ -69,6 +69,36 @@ MATLAB Academy|matlabacademy.mathworks.com|Free|${K}
 Infosys Springboard|infyspringboard.onwingspan.com|Free|cse,mgmt
 FutureSkills Prime|www.futureskillsprime.in|Government|cse,ece
 freeCodeCamp|www.freecodecamp.org|Free|cse
+Python official tutorial|docs.python.org/3/tutorial/|Programming languages|cse
+Python course (GeeksforGeeks)|www.geeksforgeeks.org/python/free-python-course/|Programming languages|cse
+Java (Dev.java, Oracle)|dev.java/learn/|Programming languages|cse
+Java (W3Schools)|www.w3schools.com/java/|Programming languages|cse
+C (Programiz)|www.programiz.com/c-programming|Programming languages|cse
+C++ (LearnCpp)|www.learncpp.com|Programming languages|cse
+JavaScript (Programiz)|www.programiz.com/javascript|Programming languages|cse
+JavaScript.info|javascript.info|Programming languages|cse
+C# (Microsoft)|learn.microsoft.com/en-us/dotnet/csharp/|Programming languages|cse
+Go tour|go.dev/tour/|Programming languages|cse
+Kotlin|kotlinlang.org/docs/getting-started.html|Programming languages|cse
+SQL (W3Schools)|www.w3schools.com/sql/|Programming languages|cse
+Web development (MDN)|developer.mozilla.org/en-US/docs/Learn_web_development|Frontend development|cse
+HTML (W3Schools)|www.w3schools.com/html/|Frontend development|cse
+CSS (web.dev, Google)|web.dev/learn/css|Frontend development|cse
+Frontend path, paid (Scrimba)|scrimba.com/frontend-path-c0j|Frontend development|cse
+React|react.dev/learn|Frontend development|cse
+Angular|angular.dev/tutorials/first-app|Frontend development|cse
+Vue.js|vuejs.org/guide/quick-start.html|Frontend development|cse
+Bootstrap|getbootstrap.com/docs/5.3/getting-started/introduction/|Frontend development|cse
+Frontend roadmap|roadmap.sh/frontend|Frontend development|cse
+Back-End and APIs (freeCodeCamp)|www.freecodecamp.org/learn/back-end-development-and-apis/|Backend development|cse
+Full Stack Open (Helsinki)|fullstackopen.com/en/|Backend development|cse
+Node.js|nodejs.org/learn|Backend development|cse
+Django tutorial|docs.djangoproject.com/en/stable/intro/tutorial01/|Backend development|cse
+Spring Boot guides|spring.io/guides|Backend development|cse
+MongoDB University|learn.mongodb.com|Backend development|cse
+PostgreSQL tutorial|www.postgresql.org/docs/current/tutorial.html|Backend development|cse
+PHP (W3Schools)|www.w3schools.com/php/|Backend development|cse
+Backend roadmap|roadmap.sh/backend|Backend development|cse
 Microsoft Learn|learn.microsoft.com|Free|cse
 Harvard CS50|cs50.harvard.edu|Free|cse
 Kaggle Learn|www.kaggle.com/learn|Free|cse

@@ -138,7 +138,7 @@ if(fid=='f-in'||fid=='f-ad'){
   try{
     const {user}=await fa.signInWithEmailAndPassword(em,pw),ad=await isAdmin(user);
     if(fid=='f-ad'){if(!ad){await fa.signOut();return setErr('This account is not an administrator.')}return enterAdmin()}
-    if(ad)return enterAdmin();
+    if(ad){await fa.signOut();return setErr('This is the administrator account. Please use the Admin login tab.')}
     if(!user.emailVerified)return await askCode(true);
     await enterStudent(user);
   }catch(x){setErr(authMsg(x))}finally{busy=false}
